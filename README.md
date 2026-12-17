@@ -46,7 +46,7 @@ Updates ship by pushing to `main` with a new version number. Each machine pulls 
 | Client | Install | Reminder | Tested |
 |---|---|---|---|
 | Claude Code 2.1.351 | plugin from GitHub | SessionStart hook | yes, see below |
-| Codex | Skills CLI (`npx skills add`) or plugin | same hook (plugin only) | not yet |
+| Codex | Skills CLI (`npx skills add`), tested on Windows; or plugin | same hook (plugin only) | install yes; a real round not yet |
 | Gemini CLI | extension | `AGENTS.md` context | not yet |
 
 Claude Code, tested in fresh sessions against a private repository:
