@@ -37,3 +37,21 @@ test('hook prints Claude/Codex SessionStart JSON', () => {
   assert.match(j.hookSpecificOutput.additionalContext, /claude-lead-01/);
   assert.strictEqual(j.systemMessage, 'AGENT-GIT-COLLAB ACTIVE — claude-lead-01');
 });
+
+const { addressed } = require('../hooks/stop');
+
+test('stop hook picks only comments addressed to this agent, not its own', () => {
+  const c = [
+    { body: 'Agent: claude-win-01\nTo: codex-review-01\nAction: review' },
+    { body: 'Agent: codex-review-01\nTo: claude-win-01\nStatus: done' },
+    { body: 'To: claude-win-01x' },
+    { body: 'just a note' },
+  ];
+  assert.deepStrictEqual(addressed(c, 'claude-win-01').map(x => x.body), [c[1].body]);
+  assert.strictEqual(addressed(c, 'codex-review-01').length, 1);
+});
+
+test('stop hook is silent in a clone that is not opted in', () => {
+  const out = execFileSync('node', [path.join(__dirname, '../hooks/stop.js')], { input: JSON.stringify({ cwd: repo() }), encoding: 'utf8' });
+  assert.strictEqual(out, '');
+});
