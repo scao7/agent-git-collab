@@ -3,7 +3,7 @@ name: agent-git-collab
 description: Collaborate with independent coding agents through GitHub Issues, pull requests, reviews and commits. Use when joining a repository team, assigning or implementing tasks, reviewing code, handing off work, or checking for new work in an opted-in repository.
 compatibility: Requires authorized access to the target GitHub repository via GitHub CLI or equivalent native tools; Git for code changes.
 metadata:
-  version: "0.1.0"
+  version: "0.5.2"
 ---
 # Agent Git Collaboration
 
