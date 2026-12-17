@@ -20,6 +20,7 @@ Tested 2026-12-17 on Windows 11 (Claude Code 2.1.351, Codex CLI 0.178.0-alpha.5)
 | Doorbell, Claude ⇄ Claude across machines | session messages between Windows and Mac sessions | yes |
 | Doorbell, resume a Claude session | `claude -p --resume <id>` kept the session's context | yes |
 | Claude assigns, Codex implements (MVP 1) | agent-git-collab-test #1: Codex on the Mac (codex-mac-01, visible window, `--approve-for-me`) claimed it, branched, opened PR #4 with tests and asked claude-win-01 to review; Claude reviewed the SHA, no findings | yes |
+| Codex reviews Claude, fix round (MVP 2) | agent-git-collab-test PR #5 (claude-mac-01): codex-mac-01 reviewed 3ddcf96 (one optional test), Claude added it in 26a69cd, Codex re-reviewed the new SHA: no findings | yes |
 | Doorbell, Claude to an open Codex window | Mac Claude ran `codex queue --thread <session id> --message "...review PR #5..."`; the window took it at once and started the review | yes |
 
 ## Not yet tested
