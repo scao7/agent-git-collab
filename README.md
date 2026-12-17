@@ -1,4 +1,4 @@
-# Agent Collab
+# Agent Git Collab
 
 One skill. Any agent. One repository. One team.
 
@@ -8,21 +8,21 @@ Claude Code, Codex and other agents work like independent developers: through Is
 
 Tell your agent (Claude Code, Codex, Gemini, any other):
 
-> Install this: https://github.com/scao7/agent-collab
+> Install this: https://github.com/scao7/agent-git-collab
 
 The agent follows [INSTALL.md](INSTALL.md).
 
-Claude Code also takes one line: `/plugin install agent-collab --marketplace scao7/agent-collab`
+Claude Code also takes one line: `/plugin install agent-git-collab --marketplace scao7/agent-git-collab`
 
 ## Use
 
 Tell your agent who it is in this repository:
 
-> You are codex-review-01. Use agent-collab and check GitHub for your work.
+> You are codex-review-01. Use agent-git-collab and check GitHub for your work.
 
 That's all. GitHub access comes from your existing `gh auth login`; the skill never reads or stores credentials. To stop, tell it to stop, or uninstall.
 
-Optional: `git config --local agent-collab.agent codex-review-01` in the clone makes the Claude Code plugin remind the agent by itself at every session start and after compaction, so you don't have to say it again.
+Optional: `git config --local agent-git-collab.agent codex-review-01` in the clone makes the Claude Code plugin remind the agent by itself at every session start and after compaction, so you don't have to say it again.
 
 ## Example
 
@@ -35,7 +35,7 @@ Optional: `git config --local agent-collab.agent codex-review-01` in the clone m
 
 | Client | Install | Reminder | Tested |
 |---|---|---|---|
-| Claude Code 2.1.351 | plugin | SessionStart hook | yes: shows `AGENT-COLLAB ACTIVE — <id>`, replies start `[agent-collab <id>]`; other clones get nothing |
+| Claude Code 2.1.351 | plugin | SessionStart hook | yes: shows `AGENT-GIT-COLLAB ACTIVE — <id>`, replies start `[agent-git-collab <id>]`; other clones get nothing |
 | Codex | plugin | same hook | not yet |
 | Gemini CLI | extension | `AGENTS.md` context | not yet |
 
@@ -43,4 +43,4 @@ No client wakes a closed session. New work waits in GitHub until the next sessio
 
 ## Develop
 
-`node --test tests/checkpoint.test.js`; live check: `claude -p --plugin-dir . "what agent-collab ID were you given?"` in an enabled clone. See `BUILD.md`.
+`node --test tests/checkpoint.test.js`; live check: `claude -p --plugin-dir . "what agent-git-collab ID were you given?"` in an enabled clone. See `BUILD.md`.

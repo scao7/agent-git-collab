@@ -20,7 +20,7 @@ test('silent outside git', () => {
 
 test('names agent, role and the checkpoint when opted in', () => {
   const d = repo();
-  execFileSync('git', ['config', '--local', 'agent-collab.agent', 'codex-dev-01'], { cwd: d });
+  execFileSync('git', ['config', '--local', 'agent-git-collab.agent', 'codex-dev-01'], { cwd: d });
   const t = context(d, 'compact');
   assert.match(t, /codex-dev-01/);
   assert.match(t, /role flexible/);
@@ -29,11 +29,11 @@ test('names agent, role and the checkpoint when opted in', () => {
 
 test('hook prints Claude/Codex SessionStart JSON', () => {
   const d = repo();
-  execFileSync('git', ['config', '--local', 'agent-collab.agent', 'claude-lead-01'], { cwd: d });
+  execFileSync('git', ['config', '--local', 'agent-git-collab.agent', 'claude-lead-01'], { cwd: d });
   const out = execFileSync('node', [path.join(__dirname, '../hooks/checkpoint.js')],
     { input: JSON.stringify({ cwd: d, source: 'startup' }), encoding: 'utf8' });
   const j = JSON.parse(out);
   assert.strictEqual(j.hookSpecificOutput.hookEventName, 'SessionStart');
   assert.match(j.hookSpecificOutput.additionalContext, /claude-lead-01/);
-  assert.strictEqual(j.systemMessage, 'AGENT-COLLAB ACTIVE — claude-lead-01');
+  assert.strictEqual(j.systemMessage, 'AGENT-GIT-COLLAB ACTIVE — claude-lead-01');
 });

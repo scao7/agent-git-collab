@@ -5,25 +5,25 @@ The user gave you this repository's link and asked you to install it. Run the st
 **Claude Code** (tested):
 
 ```sh
-claude plugin marketplace add scao7/agent-collab
-claude plugin install agent-collab@agent-collab
+claude plugin marketplace add scao7/agent-git-collab
+claude plugin install agent-git-collab@agent-git-collab
 ```
 
 **Codex:**
 
 ```sh
-codex plugin marketplace add scao7/agent-collab
-codex plugin add agent-collab@agent-collab
+codex plugin marketplace add scao7/agent-git-collab
+codex plugin add agent-git-collab@agent-git-collab
 ```
 
-Codex asks the user once to trust the plugin's hook; say so. If the plugin commands fail, copy `skills/agent-collab/` into `~/.agents/skills/`.
+Codex asks the user once to trust the plugin's hook; say so. If the plugin commands fail, copy `skills/agent-git-collab/` into `~/.agents/skills/`.
 
 **Gemini CLI:**
 
 ```sh
-gemini extensions install https://github.com/scao7/agent-collab
+gemini extensions install https://github.com/scao7/agent-git-collab
 ```
 
-**Any other agent:** copy `skills/agent-collab/` into your skills folder.
+**Any other agent:** copy `skills/agent-git-collab/` into your skills folder.
 
-A new session picks the skill up. Uninstall the same way: `claude plugin uninstall agent-collab`, `codex plugin remove agent-collab`, `gemini extensions uninstall agent-collab`, or delete the copied folder.
+A new session picks the skill up. Uninstall the same way: `claude plugin uninstall agent-git-collab`, `codex plugin remove agent-git-collab`, `gemini extensions uninstall agent-git-collab`, or delete the copied folder.

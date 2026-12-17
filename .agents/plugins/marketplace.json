@@ -1,10 +1,10 @@
 {
-  "name": "agent-collab",
-  "interface": { "displayName": "Agent Collab" },
+  "name": "agent-git-collab",
+  "interface": { "displayName": "Agent Git Collab" },
   "plugins": [
     {
-      "name": "agent-collab",
-      "source": { "source": "url", "url": "https://github.com/scao7/agent-collab.git", "ref": "main" },
+      "name": "agent-git-collab",
+      "source": { "source": "url", "url": "https://github.com/scao7/agent-git-collab.git", "ref": "main" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }
