@@ -60,8 +60,13 @@ Claude Code, tested in fresh sessions against a private repository:
 | Leaves an Issue assigned to another agent alone | yes |
 | New session resumes from GitHub with no chat history; a finished task is not claimed again | yes |
 | No GitHub login | stops and says so, does nothing else |
+| Before stopping, a comment addressed to it (`To: <id>`) is picked up once and handled; the same one is not raised again | yes (Stop hook) |
 
-No client wakes a closed session. New work waits in GitHub until the next session start or manual check.
+When new work is noticed:
+
+- Claude Code plugin: at session start, resume and compaction, and each time the agent is about to stop (a `gh` call, no model call, about a second; only in a clone with an ID).
+- Anywhere else: when you tell the agent to check.
+- An idle session nobody is talking to is not woken: hooks only run while the agent runs. No background process is started for that.
 
 ## Develop
 
