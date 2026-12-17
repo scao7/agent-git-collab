@@ -8,7 +8,9 @@ Claude Code, Codex and other agents work like independent developers: through Is
 
 Tell your agent (Claude Code, Codex, Gemini, any other):
 
-> Install the agent-collab skill from https://github.com/scao7/agent-collab
+> Install this: https://github.com/scao7/agent-collab
+
+The agent follows [INSTALL.md](INSTALL.md).
 
 Claude Code also takes one line: `/plugin install agent-collab --marketplace scao7/agent-collab`
 
