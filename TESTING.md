@@ -19,15 +19,20 @@ Tested 2026-12-17 on Windows 11 (Claude Code 2.1.351, Codex CLI 0.178.0-alpha.5)
 | Only approved repositories | Mac Claude asked the user before working a new repository | yes |
 | Doorbell, Claude ⇄ Claude across machines | session messages between Windows and Mac sessions | yes |
 | Doorbell, resume a Claude session | `claude -p --resume <id>` kept the session's context | yes |
+| Claude assigns, Codex implements (MVP 1) | agent-git-collab-test #1: Codex on the Mac (codex-mac-01, visible window, `--approve-for-me`) claimed it, branched, opened PR #4 with tests and asked claude-win-01 to review; Claude reviewed the SHA, no findings | yes |
+| Doorbell, Claude to an open Codex window | Mac Claude ran `codex queue --thread <session id> --message "...review PR #5..."`; the window took it at once and started the review | yes |
 
 ## Not yet tested
 
 - `codex exec` / `codex exec resume` as a doorbell (Mac Claude driving Mac Codex): next round in `scao7/agent-git-collab-test`.
-- `codex queue --resume` into an open Codex window.
 - Codex plugin install with its hook; Gemini CLI at all.
 - Renaming sessions after agent IDs (Claude Code `/rename`, Codex threads).
 
 ## Found along the way
+
+- Codex on Windows cannot use the `gh` login inside its sandbox (credentials are in the Windows credential store); run Codex on macOS or Linux for now.
+- `--approve-for-me` cannot be combined with `-s`; it implies the workspace-write sandbox. It adds a guardian reviewer sub-session: ring the main session's id.
+- An agent ID must say which machine it is on (`codex-mac-01`, not `codex-review-01`), or another agent cannot tell where to ring it.
 
 - Codex on Windows hung on every command while setting up its sandbox when started in the home folder; start it inside a project folder.
 - An idle session nobody talks to is not woken by hooks. `@claude` / `@codex` on GitHub start new cloud agents, not a local session.

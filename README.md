@@ -74,7 +74,8 @@ When new work is noticed:
 | Claude ⇄ Claude session messages across machines | yes |
 | `claude -p --resume <id>` keeps the session's context | yes |
 | `codex exec` / `codex exec resume` | not yet |
-| `codex queue --resume` into a window | not yet |
+| `codex queue --thread <session id>` into an open Codex window (macOS, Codex 0.178) | yes: the window took the message at once and started the work |
+| Codex to a live Claude session | no official way found (Claude's inbox format is not public) |
 
 ## Develop
 
