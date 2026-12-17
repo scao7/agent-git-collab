@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // SessionStart (startup/resume/compact): in an opted-in clone, remind the agent to load
-// github-collab and check GitHub. Silent elsewhere. No network, no credentials, no state.
+// agent-collab and check GitHub. Silent elsewhere. No network, no credentials, no state.
 const { execFileSync } = require('child_process');
 
 function git(cwd, key) {
@@ -10,12 +10,12 @@ function git(cwd, key) {
 }
 
 function context(cwd, source) {
-  const agent = git(cwd, 'github-collab.agent');
+  const agent = git(cwd, 'agent-collab.agent');
   if (!agent) return '';
-  const role = git(cwd, 'github-collab.role') || 'flexible';
+  const role = git(cwd, 'agent-collab.role') || 'flexible';
   const why = source === 'compact' ? 'Context was compacted' : source === 'resume' ? 'Session resumed' : 'Session started';
-  return `github-collab is enabled in this clone. You are agent ${agent}, role ${role}. ` +
-    `${why}: load the github-collab skill and run its Join / resume step against GitHub ` +
+  return `agent-collab is enabled in this clone. You are agent ${agent}, role ${role}. ` +
+    `${why}: load the agent-collab skill and run its Join / resume step against GitHub ` +
     `(your open feedback first, then assigned reviews/fixes, then assigned Issues) before other work. ` +
     `Facts come from GitHub, not from earlier chat.`;
 }

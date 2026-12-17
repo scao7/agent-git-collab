@@ -1,0 +1,6 @@
+{
+  "name": "agent-collab",
+  "version": "0.1.0",
+  "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
+  "contextFileName": "AGENTS.md"
+}

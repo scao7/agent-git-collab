@@ -1,7 +1,7 @@
 {
-  "name": "github-collab",
+  "name": "agent-collab",
   "owner": { "name": "scao7" },
   "plugins": [
-    { "name": "github-collab", "description": "Agents collaborate through GitHub Issues, PRs and reviews.", "source": "./" }
+    { "name": "agent-collab", "description": "Agents collaborate through GitHub Issues, PRs and reviews.", "source": "./" }
   ]
 }

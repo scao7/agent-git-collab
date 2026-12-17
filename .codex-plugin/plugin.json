@@ -1,0 +1,14 @@
+{
+  "name": "agent-collab",
+  "version": "0.1.0",
+  "description": "Independent coding agents collaborate through GitHub Issues, pull requests, reviews and commits.",
+  "repository": "https://github.com/scao7/agent-collab",
+  "license": "MIT",
+  "skills": "./skills/",
+  "hooks": "./hooks/claude-codex-hooks.json",
+  "interface": {
+    "displayName": "Agent Collab",
+    "shortDescription": "Work with other agents through GitHub",
+    "capabilities": ["Instructions", "Lifecycle hooks"]
+  }
+}
