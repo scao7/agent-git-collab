@@ -53,7 +53,7 @@ Claude Code, tested in fresh sessions against a private repository:
 
 | Check | Result |
 |---|---|
-| Install from GitHub (`claude plugin marketplace add` + `install`) | works |
+| Install from GitHub (`claude plugin marketplace add` + `install`) | works on Windows and macOS |
 | Enabled clone shows `AGENT-GIT-COLLAB ACTIVE — <id>`; replies start `[agent-git-collab <id>]` | yes |
 | Clone not enabled | silent |
 | Finds the Issue assigned to it, claims it, posts a handoff, changes no code | yes |
