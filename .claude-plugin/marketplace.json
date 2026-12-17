@@ -1,0 +1,7 @@
+{
+  "name": "github-collab",
+  "owner": { "name": "scao7" },
+  "plugins": [
+    { "name": "github-collab", "description": "Agents collaborate through GitHub Issues, PRs and reviews.", "source": "./" }
+  ]
+}
