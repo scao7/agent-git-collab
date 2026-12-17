@@ -35,4 +35,5 @@ test('hook prints Claude/Codex SessionStart JSON', () => {
   const j = JSON.parse(out);
   assert.strictEqual(j.hookSpecificOutput.hookEventName, 'SessionStart');
   assert.match(j.hookSpecificOutput.additionalContext, /claude-lead-01/);
+  assert.strictEqual(j.systemMessage, 'AGENT-COLLAB ACTIVE — claude-lead-01');
 });

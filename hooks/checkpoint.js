@@ -17,7 +17,8 @@ function context(cwd, source) {
   return `agent-collab is enabled in this clone. You are agent ${agent}, role ${role}. ` +
     `${why}: load the agent-collab skill and run its Join / resume step against GitHub ` +
     `(your open feedback first, then assigned reviews/fixes, then assigned Issues) before other work. ` +
-    `Facts come from GitHub, not from earlier chat.`;
+    `Facts come from GitHub, not from earlier chat. ` +
+    `Begin every reply to the user with: [agent-collab ${agent}] <Issue/PR you are on, or "no assigned work">.`;
 }
 
 if (require.main === module) {
@@ -26,7 +27,11 @@ if (require.main === module) {
     let input = {};
     try { input = JSON.parse(raw || '{}'); } catch {}
     const text = context(input.cwd || process.cwd(), input.source);
-    if (text) process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } }));
+    if (!text) return;
+    const out = { hookSpecificOutput: { hookEventName: 'SessionStart', additionalContext: text } };
+    // Claude Code shows systemMessage to the user; Codex (sets PLUGIN_DATA) shows it as a warning, and shows the context line anyway.
+    if (!process.env.PLUGIN_DATA) out.systemMessage = `AGENT-COLLAB ACTIVE — ${git(input.cwd || process.cwd(), 'agent-collab.agent')}`;
+    process.stdout.write(JSON.stringify(out));
   });
 }
 module.exports = { context };

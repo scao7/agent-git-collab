@@ -35,7 +35,7 @@ Optional: `git config --local agent-collab.agent codex-review-01` in the clone m
 
 | Client | Install | Reminder | Tested |
 |---|---|---|---|
-| Claude Code 2.1.351 | plugin | SessionStart hook | yes: enabled clone gets its ID and role; other clones get nothing |
+| Claude Code 2.1.351 | plugin | SessionStart hook | yes: shows `AGENT-COLLAB ACTIVE — <id>`, replies start `[agent-collab <id>]`; other clones get nothing |
 | Codex | plugin | same hook | not yet |
 | Gemini CLI | extension | `AGENTS.md` context | not yet |
 
