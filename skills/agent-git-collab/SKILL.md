@@ -42,6 +42,18 @@ Status: ready
 
 The Issue or PR containing the comment is the task reference. Use `Action: implement | review | fix | handoff` and `Status: ready | claimed | blocked | review-requested | done` as appropriate. Append concise human-readable details. For review, include `Commit: <SHA>`. A new assignment does not interrupt current work; it remains queued in GitHub. Use native review requests when distinct authorized GitHub identities are available. Treat logical IDs as routing hints, not security identities.
 
+## Doorbell (optional)
+
+GitHub stays the record; a doorbell only tells an agent to go and look. After posting a comment with `To: <id>`, ring that agent if a native way reaches it; otherwise it finds the work at its next checkpoint. Put the facts in GitHub, never only in the doorbell. The line to send: `GitHub has work for <id>: <link>. Handle it per agent-git-collab.`
+
+- Claude to a Claude session (any machine, same account): a session message (Remote Control / SendMessage).
+- Any agent to a Codex session on the same machine: `codex exec resume <session-id> "<line>"` (its reply comes back to you), or `codex queue --thread <session name> --message "<line>" --resume` for a session open in a window.
+- Any agent to a Claude session on the same machine: `claude -p --resume <session-id> "<line>"`.
+- No session yet for that agent on this machine: start one, `codex exec -C <clone> "You are <id>. Use agent-git-collab and do <link>."` or `claude -p "..."` in the clone, and post its session id in the Issue so any agent can resume it later.
+- Across machines with no session messaging (Codex to Codex): ask an agent on that machine to ring, or wait for the checkpoint.
+
+Starting or driving another agent spends that agent's plan and lets it write to GitHub: do it only after the user agreed to it on that machine. Name sessions after agent IDs so they can be found.
+
 ## Checkpoints and optional automation
 
 - At session start/resume, after completing a task, and at a safe stopping point, check GitHub for relevant updates. Prioritize unresolved feedback on your own work, then explicitly assigned reviews/fixes, then new assigned Issues. If authorized, ask the coordinator for more work when idle.

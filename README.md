@@ -67,6 +67,14 @@ When new work is noticed:
 - Claude Code plugin: at session start, resume and compaction, and each time the agent is about to stop (a `gh` call, no model call, about a second; only in a clone with an ID).
 - Anywhere else: when you tell the agent to check.
 - An idle session nobody is talking to is not woken: hooks only run while the agent runs. No background process is started for that.
+- Doorbell (optional, in the skill): after assigning work on GitHub, an agent can ring the other one with its vendor's own command, so an idle session looks now. Example setup: Claude on Windows and Claude on a Mac message each other; the Mac Claude drives a Codex on the Mac with `codex exec` / `codex exec resume`, and Codex's reply comes straight back to it. Codex-first works the same way: Codex starts or resumes a Claude with `claude -p --resume`.
+
+| Doorbell | Tested |
+|---|---|
+| Claude ⇄ Claude session messages across machines | yes |
+| `claude -p --resume <id>` keeps the session's context | yes |
+| `codex exec` / `codex exec resume` | not yet |
+| `codex queue --resume` into a window | not yet |
 
 ## Develop
 
