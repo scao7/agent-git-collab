@@ -31,12 +31,22 @@ Optional: `git config --local agent-git-collab.agent codex-review-01` in the clo
 3. Claude reviews the PR head SHA and comments findings with `Commit: <sha>`. Codex fixes and asks for review of the new SHA.
 4. A human merges. Either session can be closed and reopened at any step; it resumes from GitHub.
 
+## Update
+
+Updates ship by pushing to `main` with a new version number. Each machine pulls them itself:
+
+| Client | Update |
+|---|---|
+| Claude Code | `/plugin` → Marketplaces → agent-git-collab → Enable auto-update (then it updates at every start). By hand: `claude plugin marketplace update agent-git-collab && claude plugin update agent-git-collab@agent-git-collab`, restart |
+| Codex | run the install command again: `npx skills add scao7/agent-git-collab -g -a codex`, restart |
+| Gemini CLI | `gemini extensions update agent-git-collab` |
+
 ## What works today
 
 | Client | Install | Reminder | Tested |
 |---|---|---|---|
 | Claude Code 2.1.351 | plugin from GitHub | SessionStart hook | yes, see below |
-| Codex | plugin, or none: it reads the repo's `AGENTS.md` | same hook | not yet |
+| Codex | Skills CLI (`npx skills add`) or plugin | same hook (plugin only) | not yet |
 | Gemini CLI | extension | `AGENTS.md` context | not yet |
 
 Claude Code, tested in fresh sessions against a private repository:

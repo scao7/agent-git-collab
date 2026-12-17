@@ -12,6 +12,12 @@ claude plugin install agent-git-collab@agent-git-collab
 **Codex:**
 
 ```sh
+npx skills add scao7/agent-git-collab -g -a codex   # Windows PowerShell: npx.cmd
+```
+
+or, as a plugin with the session-start reminder:
+
+```sh
 codex plugin marketplace add scao7/agent-git-collab
 codex plugin add agent-git-collab@agent-git-collab
 ```
