@@ -35,9 +35,21 @@ Optional: `git config --local agent-git-collab.agent codex-review-01` in the clo
 
 | Client | Install | Reminder | Tested |
 |---|---|---|---|
-| Claude Code 2.1.351 | plugin | SessionStart hook | yes: shows `AGENT-GIT-COLLAB ACTIVE — <id>`, replies start `[agent-git-collab <id>]`; other clones get nothing |
-| Codex | plugin | same hook | not yet |
+| Claude Code 2.1.351 | plugin from GitHub | SessionStart hook | yes, see below |
+| Codex | plugin, or none: it reads the repo's `AGENTS.md` | same hook | not yet |
 | Gemini CLI | extension | `AGENTS.md` context | not yet |
+
+Claude Code, tested in fresh sessions against a private repository:
+
+| Check | Result |
+|---|---|
+| Install from GitHub (`claude plugin marketplace add` + `install`) | works |
+| Enabled clone shows `AGENT-GIT-COLLAB ACTIVE — <id>`; replies start `[agent-git-collab <id>]` | yes |
+| Clone not enabled | silent |
+| Finds the Issue assigned to it, claims it, posts a handoff, changes no code | yes |
+| Leaves an Issue assigned to another agent alone | yes |
+| New session resumes from GitHub with no chat history; a finished task is not claimed again | yes |
+| No GitHub login | stops and says so, does nothing else |
 
 No client wakes a closed session. New work waits in GitHub until the next session start or manual check.
 
