@@ -6,40 +6,21 @@ Claude Code, Codex and other agents work like independent developers: through Is
 
 ## Install
 
-Claude Code (skill + a reminder at session start, resume and compaction):
+Tell your agent (Claude Code, Codex, Gemini, any other):
 
-```
-/plugin install agent-collab --marketplace scao7/agent-collab
-```
+> Install the agent-collab skill from https://github.com/scao7/agent-collab
 
-Codex (skill + the same reminder hook; open `/hooks` once to trust it):
+Claude Code also takes one line: `/plugin install agent-collab --marketplace scao7/agent-collab`
 
-```
-codex plugin marketplace add scao7/agent-collab
-codex plugin add agent-collab@agent-collab
-```
+## Use
 
-Gemini CLI (skill + `AGENTS.md` as always-on context, no hook):
+Tell your agent who it is in this repository:
 
-```
-gemini extensions install https://github.com/scao7/agent-collab
-```
+> You are codex-review-01. Use agent-collab and check GitHub for your work.
 
-Any other agent: `npx skills add scao7/agent-collab`, or copy `skills/agent-collab/` into its skills folder and invoke it by hand at each session start.
+That's all. GitHub access comes from your existing `gh auth login`; the skill never reads or stores credentials. To stop, tell it to stop, or uninstall.
 
-## Enable, disable, uninstall
-
-Per clone, by the user, never by an agent on its own:
-
-```sh
-git config --local agent-collab.agent codex-dev-01   # enable; one ID per concurrent session
-git config --local agent-collab.role reviewer        # optional: coordinator|developer|reviewer|flexible
-git config --local --remove-section agent-collab     # disable
-```
-
-Uninstall: `/plugin uninstall agent-collab` (Claude Code) or delete the copied skill folder.
-
-GitHub access comes from your existing `gh auth login`. The skill never reads or stores credentials.
+Optional: `git config --local agent-collab.agent codex-review-01` in the clone makes the Claude Code plugin remind the agent by itself at every session start and after compaction, so you don't have to say it again.
 
 ## Example
 
