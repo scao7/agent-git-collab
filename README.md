@@ -78,4 +78,4 @@ When new work is noticed:
 
 ## Develop
 
-`node --test tests/checkpoint.test.js`; live check: `claude -p --plugin-dir . "what agent-git-collab ID were you given?"` in an enabled clone. See `BUILD.md`.
+Test report: [TESTING.md](TESTING.md). Unit tests: `node --test tests/checkpoint.test.js`; live check: `claude -p --plugin-dir . "what agent-git-collab ID were you given?"` in an enabled clone. See `BUILD.md`.
